@@ -34,7 +34,27 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="Main_files/libs/revealjs/dist/theme/quarto-79a2ba1196e855ece826a76847f4c5ba.css">
   <link href="Main_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Main_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -137,7 +157,7 @@
 
 <section id="title-slide" data-transition="zoom" data-visibility="uncounted" class="quarto-title-block center">
   <h1 class="title">A Graph Theoretical View Of Hierarchical Diagnostic Classification Models: Efficient Bayesian Estimation And Practical Applications</h1>
-  <p class="subtitle">December 4, 2027</p>
+  <p class="subtitle">December 4, 2026</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -151,8 +171,388 @@ Fabio Setti
 </div>
 
 </section>
-<section id="slide-1" class="slide level2">
-<h2>Slide 1</h2>
+<section id="diagnostic-classification-models-dcms" class="slide level2">
+<h2>Diagnostic Classification Models (DCMs)</h2>
+<div class="columns">
+<div class="column" style="width:75%;">
+<p><img data-src="AdditionalFiles/images/compiledGraphs/QmatrixDCM.png"></p>
+</div><div class="column" style="width:25%;">
+<ul style="font-size: 32px">
+<div class="fragment" data-fragment-index="1">
+<li>
+<span class="math inline">\(\alpha_k\)</span> are binary latent attributes.
+</li>
+</div>
+<div class="fragment" data-fragment-index="2">
+<li>
+<span class="math inline">\(y_i\)</span> are item responses (assumed to be binary).
+</li>
+</div>
+<div class="fragment" data-fragment-index="3">
+<li>
+<span class="math inline">\(\boldsymbol{Q}\)</span> determines the relation between the <span class="math inline">\(\alpha_k\)</span> attributes and <span class="math inline">\(y_i\)</span> item responses.
+</li>
+</div>
+<div class="fragment" data-fragment-index="4">
+<li>
+<span class="math inline">\(2^k\)</span> latent profiles.
+</li>
+</div>
+</ul>
+</div></div>
+</section>
+<section id="hierarchical-dcms" class="slide level2">
+<h2>Hierarchical DCMs</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<p><br> <br></p>
+<ul style="font-size: 32px">
+<div class="fragment" data-fragment-index="1">
+<li>
+HDCMs allow for directional relations among latent attributes. Introduced by <span class="citation" data-cites="Templin_Bradshaw_2014">Templin &amp; Bradshaw (<a href="#/references" role="doc-biblioref" onclick="">2014</a>)</span>.
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="2">
+<li>
+<span class="math inline">\(\boldsymbol{A}\)</span> determines the relations among latent attributes.
+</li>
+</div>
+</ul>
+</div><div class="column" style="width:65%;">
+
+</div></div>
+<div style="position: absolute; top:5%; left:40%;">
+<p><img data-src="AdditionalFiles/images/compiledGraphs/AmatrixHDCM.png"></p>
+</div>
+</section>
+<section id="strict-and-soft-hierarchies" class="slide level2">
+<h2>Strict and Soft Hierarchies</h2>
+<div class="columns">
+<div class="column" style="width:20%;">
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/linHieararchy.png" style="width:50.0%">
+</center>
+</div><div class="column" style="width:40%;">
+<div class="fragment" data-fragment-index="1">
+<center>
+<strong>Restricted DCM</strong>
+</center>
+<center>
+<p><img data-src="./assets/typst-render/Main/typst-block-1.svg" class="img-fluid" alt="#set text(size: 26pt)   
+
+#table(
+  columns: 4,
+  inset: 15pt,
+  stroke: none,
+    
+ [$C$],  [$alpha_1$], [$alpha_2$], [$alpha_3$],
+  table.hline(stroke:0.5pt),
+  [1], [0], [0], [0],
+  [2], [1], [0], "></p>
+<p style="font-size: 22px">
+<strong>Strict hierarchy</strong>, only attribute profiles conforming to the hierarchy are permitted <span class="citation" data-cites="Templin_Bradshaw_2014">(<a href="#/references" role="doc-biblioref" onclick="">Templin &amp; Bradshaw, 2014</a>)</span>
+</p>
+</center>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="fragment" data-fragment-index="2">
+<center>
+<strong>Bayesian Network</strong>
+</center>
+<center>
+<p><img data-src="./assets/typst-render/Main/typst-block-2.svg" class="img-fluid" alt="#set text(size: 20pt)   
+
+#table(
+  columns: 4,
+  inset: 10pt,
+  stroke: none,
+    
+ [$C$],  [$alpha_1$], [$alpha_2$], [$alpha_3$],
+  table.hline(stroke:0.5pt),
+  [1], [0], [0], [0],
+  [2], [1], [0], "></p>
+<p style="font-size: 22px">
+<strong>Soft hierarchy</strong>, all attribute profiles are permitted <span class="citation" data-cites="Hu_Templin_2020 Martinez_Templin_2023">(<a href="#/references" role="doc-biblioref" onclick="">Hu &amp; Templin, 2020</a>; <a href="#/references" role="doc-biblioref" onclick="">Martinez &amp; Templin, 2023</a>)</span>
+</p>
+</center>
+</div>
+</div></div>
+</section>
+<section id="likelihood-with-naive-marginalization" class="slide level2">
+<h2>Likelihood With Naive Marginalization</h2>
+<div class="columns">
+<div class="column" style="width:20%;">
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/linHieararchyItems.png" style="width:80.0%">
+</center>
+</div><div class="column" style="width:70%;">
+<div class="fragment" data-fragment-index="1">
+<center>
+If for, for example, <span class="math inline">\(\boldsymbol{y} = \{y_1 = 1,  y_2 = 0, y_3 = 1\}\)</span>, then
+</center>
+</div>
+<div class="fragment" data-fragment-index="2">
+<img data-src="./assets/typst-render/Main/typst-block-3.svg" class="img-fluid r-stretch" alt="#set text(size: 16pt)
+$
+P(bold(y)) = \
+\
+P(alpha_1 = bold(0)) P(alpha_2 = bold(0) | alpha_1 = 0) P(alpha_3 = bold(0) | alpha_2 = 0) P(y_1 = 1 | alpha_1 = 0) P(y_2 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_">
+</div>
+<div class="fragment" data-fragment-index="3">
+<p>Where there are <span class="math inline">\(2^k = 8\)</span> terms to add. Quickly becomes computationally infeasible as <span class="math inline">\(k\)</span> increases.</p>
+</div>
+</div></div>
+</section>
+<section id="likelihood-with-variable-elimination" class="slide level2">
+<h2>Likelihood With Variable Elimination</h2>
+<div class="columns">
+<div class="column" style="width:20%;">
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/linHieararchyItems.png" style="width:80.0%">
+</center>
+</div><div class="column" style="width:70%;">
+<center>
+Once again, if <span class="math inline">\(\boldsymbol{y} = \{y_1 = 1,  y_2 = 0, y_3 = 1\}\)</span>, then
+</center>
+<div class="fragment" data-fragment-index="1">
+<img data-src="./assets/typst-render/Main/typst-block-4.svg" class="img-fluid r-stretch" alt="#set text(size: 16pt)
+$
+m_(alpha_3)(alpha_2 = 0) &amp;= P(alpha_3 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) P(alpha_3 = 1 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 1)
+$
+
+$
+m_(alph">
+</div>
+<div class="fragment" data-fragment-index="2">
+<img data-src="./assets/typst-render/Main/typst-block-5.svg" class="img-fluid r-stretch" alt="#set text(size: 16pt)
+
+$
+m_(alpha_2)(alpha_1 = 0) &amp;= m_(alpha_3)(alpha_2 = 0)P(alpha_2 = 0 | alpha_1 = 0)P(y_2 = 0 |alpha_2 = 0) #text(fill: red, $bold(+)$) m_(alpha_3)(alpha_2 = 1)P(alpha_2 = 1 | alp">
+</div>
+<div class="fragment" data-fragment-index="3">
+<img data-src="./assets/typst-render/Main/typst-block-6.svg" class="img-fluid r-stretch" alt="#set text(size: 16pt)
+
+$
+P(bold(y)) = m_(alpha_2)(alpha_1 = 0)P(alpha_1 = 0)P(y_1 = 1| alpha_1 = 0) #text(fill: red, $bold(+)$) m_(alpha_2)(alpha_1 = 1)P(alpha_1 = 1)P(y_1 = 1| alpha_1 = 1)
+$
+">
+</div>
+<div class="fragment" data-fragment-index="4">
+<p>Here only <span class="math inline">\(5\)</span> additions are needed. Computationally scales <span class="math inline">\(\approx 2k\)</span> instead of <span class="math inline">\(2^k\)</span></p>
+</div>
+</div></div>
+</section>
+<section id="not-all-elimination-orders-are-good" class="slide level2">
+<h2>Not All Elimination Orders are Good</h2>
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/eliminationExample.png" style="width:80.0%">
+</center>
+</section>
+<section id="junction-trees" class="slide level2">
+<h2>Junction Trees</h2>
+<div class="columns">
+<div class="column" style="width:80%;">
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/juntionTreeExample.png" style="width:75.0%">
+</center>
+</div><div class="column" style="width:20%;">
+<p><br> <br></p>
+<ul style="font-size: 32px">
+<div class="fragment" data-fragment-index="1">
+<li>
+No fill-in edges are created when eliminating variables.
+</li>
+</div>
+<div class="fragment" data-fragment-index="2">
+<li>
+Junction trees guarantee <em>D</em>-separation.
+</li>
+</div>
+</ul>
+</div></div>
+</section>
+<section id="proposed-algorithm-and-aims" class="slide level2">
+<h2>Proposed Algorithm and Aims</h2>
+<div class="columns">
+<div class="column" style="width:80%;">
+<center>
+<img data-src="AdditionalFiles/images/compiledGraphs/margAlgo.png" style="width:80.0%">
+</center>
+</div><div class="column" style="width:20%;">
+<center>
+<strong>Aims</strong>
+</center>
+<ul style="font-size: 24px">
+<div class="fragment" data-fragment-index="1">
+<li>
+Extending the current algorithm to <code>stan</code> <span class="citation" data-cites="Carpenter_etal_2017">(<a href="#/references" role="doc-biblioref" onclick="">Carpenter et al., 2017</a>)</span>.
+</li>
+</div>
+<div class="fragment" data-fragment-index="2">
+<li>
+Comparing computational efficiency naive marginalization in <code>stan</code> and conditional estimation in <code>JAGS</code> <span class="citation" data-cites="Plummer_2003">(<a href="#/references" role="doc-biblioref" onclick="">Plummer, 2003</a>)</span>.
+</li>
+</div>
+<div class="fragment" data-fragment-index="3">
+<li>
+Showing empirical applications of HDCMs and insights that can be gained from them.
+</li>
+</div>
+</ul>
+</div></div>
+</section>
+<section id="simulation" class="slide level2">
+<h2>Simulation</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
+<p><strong>Estimation</strong></p>
+<ul style="font-size: 22px">
+<div class="fragment" data-fragment-index="1">
+<li>
+<code>stan</code> (junction tree algorithm, <span class="math inline">\(1000\)</span> warmups and draws)
+</li>
+<li>
+<code>stan</code> (naive marginalization, <span class="math inline">\(1000\)</span> warmups and draws)
+</li>
+<li>
+<code>JAGS</code> (preliminary simulation to determine warmups)
+</li>
+</div>
+</ul>
+<p><strong>Data Generation</strong></p>
+<ul style="font-size: 22px">
+<div class="fragment" data-fragment-index="2">
+<li>
+sample size: <span class="math inline">\(250\)</span>, <span class="math inline">\(500\)</span>, <span class="math inline">\(1000\)</span>
+</li>
+</div>
+<div class="fragment" data-fragment-index="3">
+<li>
+Attributes: <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(8\)</span>
+</li>
+</div>
+<div class="fragment" data-fragment-index="4">
+<li>
+Indicators per attribute: <span class="math inline">\(4\)</span>, <span class="math inline">\(8\)</span>
+</li>
+</div>
+<div class="fragment" data-fragment-index="5">
+<li>
+Indicator quality: low, mixed, high
+</li>
+</div>
+<div class="fragment" data-fragment-index="6">
+<li>
+Hierarchy: weak, strong
+</li>
+</div>
+<p><br></p>
+</ul>
+</div><div class="column" style="width:40%;">
+<center>
+<p><strong>Hierarchies</strong></p>
+<div class="fragment" data-fragment-index="3">
+<p><img data-src="AdditionalFiles/images/compiledGraphs/dataGenHierarchy.png"></p>
+</div>
+<div class="fragment" data-fragment-index="7">
+<p style="font-size: 26px">
+<strong>108</strong> data-generating conditions
+</p>
+<p style="font-size: 26px">
+<strong>100</strong> Replications each
+</p>
+</div>
+</center>
+</div><div class="column" style="width:30%;">
+<center>
+<strong>Outcomes</strong>
+</center>
+<ul style="font-size: 28px">
+<p><br></p>
+<div class="fragment" data-fragment-index="8">
+<li>
+ESS divided by sampling time (seconds)
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="9">
+<li>
+Proportion of parameters with <span class="math inline">\(\widehat{R} \leq 1.01\)</span>
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="10">
+<li>
+Bias and Root mean squared error (RMSEc)
+</li>
+</div>
+</ul>
+</div></div>
+</section>
+<section id="empirical-example" class="slide level2">
+<h2>Empirical Example</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<ol style="font-size: 28px">
+<div class="fragment" data-fragment-index="1">
+<li>
+Suitable datasets will be identified based on parameter recovery observed in simulation.
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="2">
+<li>
+Multiple hierarchies will be fit to the same dataset.
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="3">
+<li>
+Approximation of Leave-one-out cross validation <span class="citation" data-cites="Vehtari_etal_2026">(<a href="#/references" role="doc-biblioref" onclick="">Vehtari et al., 2026</a>)</span> hierarchies will be fit to the same dataset.
+</li>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="4">
+<li>
+Posterior predictive checks and interpretation of results.
+</li>
+</div>
+</ol>
+</div><div class="column" style="width:40%;">
+<div class="fragment" data-fragment-index="5">
+<p><strong>5.</strong> Compute and interpret causal quantities described in <span class="citation" data-cites="Pearl_2009">Pearl (<a href="#/references" role="doc-biblioref" onclick="">2009</a>)</span></p>
+<center>
+<img data-src="AdditionalFiles/images/pearlCausality.png" style="width:60.0%">
+</center>
+</div>
+</div></div>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-Carpenter_etal_2017" class="csl-entry" role="listitem">
+Carpenter, B., Gelman, A., Hoffman, M. D., Lee, D., Goodrich, B., Betancourt, M., Brubaker, M., Guo, J., Li, P., &amp; Riddell, A. (2017). Stan: <span>A</span> probabilistic programming language. <em>Journal of Statistical Software</em>, <em>76</em>(1).
+</div>
+<div id="ref-Hu_Templin_2020" class="csl-entry" role="listitem">
+Hu, B., &amp; Templin, J. (2020). Using <span>Diagnostic Classification Models</span> to <span>Validate Attribute Hierarchies</span> and <span>Evaluate Model Fit</span> in <span>Bayesian Networks</span>. <em>Multivariate Behavioral Research</em>, <em>55</em>(2), 300–311. <a href="https://doi.org/10.1080/00273171.2019.1632165">https://doi.org/10.1080/00273171.2019.1632165</a>
+</div>
+<div id="ref-Martinez_Templin_2023" class="csl-entry" role="listitem">
+Martinez, A. J., &amp; Templin, J. (2023). Approximate <span>Invariance Testing</span> in <span>Diagnostic Classification Models</span> in the <span>Presence</span> of <span>Attribute Hierarchies</span>: <span>A Bayesian Network Approach</span>. <em>Psych</em>, <em>5</em>(3), 688–714. <a href="https://doi.org/10.3390/psych5030045">https://doi.org/10.3390/psych5030045</a>
+</div>
+<div id="ref-Pearl_2009" class="csl-entry" role="listitem">
+Pearl, J. (2009). <em>Causality: <span>Models</span>, <span>Reasoning</span> and <span>Inference</span></em>. Cambridge University Press.
+</div>
+<div id="ref-Plummer_2003" class="csl-entry" role="listitem">
+Plummer, M. (2003). <span>JAGS</span>: A program for analysis of bayesian graphical models using gibbs sampling. <em>Proceedings of the 3rd International Workshop on Distributed Statistical Computing (<span>DSC</span> 2003)</em>, 1–10.
+</div>
+<div id="ref-Templin_Bradshaw_2014" class="csl-entry" role="listitem">
+Templin, J., &amp; Bradshaw, L. (2014). Hierarchical diagnostic classification models: <span>A</span> family of models for estimating and testing attribute hierarchies. <em>Psychometrika</em>, <em>79</em>(2), 317–339. <a href="https://doi.org/10.1007/s11336-013-9362-0">https://doi.org/10.1007/s11336-013-9362-0</a>
+</div>
+<div id="ref-Vehtari_etal_2026" class="csl-entry" role="listitem">
+Vehtari, A., Gabry, J., Magnusson, M., Yao, Y., Bürkner, P.-C., Paananen, T., &amp; Gelman, A. (2026). <em>Loo: <span>Efficient</span> leave-one-out cross-validation and <span>WAIC</span> for <span>Bayesian</span> models</em> [Computer software]. <a href="https://mc-stan.org/loo/">https://mc-stan.org/loo/</a>
+</div>
+</div>
 
 </section>
     </div>

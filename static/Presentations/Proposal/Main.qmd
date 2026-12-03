@@ -2,13 +2,14 @@
 title: "A Graph Theoretical View Of Hierarchical Diagnostic Classification Models: Efficient Bayesian Estimation And Practical Applications"
 author: "Fabio Setti"
 institute: "Fordham University"
-subtitle: "December 4, 2027"
+subtitle: "December 4, 2026"
 
 bibliography: AdditionalFiles/References.bib
 csl: AdditionalFiles/apa.csl
 title-slide-attributes:
   data-transition: "zoom"
   data-visibility: "uncounted"
+engine: markdown
 format:
    revealjs:
       footer: "A Graph Theoretical View Of Hierarchical Diagnostic Classification Models: Efficient Bayesian Estimation And Practical Applications"
@@ -28,5 +29,557 @@ editor: source
 
 
 
-## Slide 1
+## Diagnostic Classification Models (DCMs)
 
+
+
+:::: {.columns}
+::: {.column width='75%'}
+
+![](AdditionalFiles/images/compiledGraphs/QmatrixDCM.png)   
+
+:::
+::: {.column width='25%'}
+
+
+
+<ul style='font-size: 32px'>
+
+::: {.fragment fragment-index=1}
+
+<li> $\alpha_k$ are binary latent attributes. </li>
+
+:::
+
+
+::: {.fragment fragment-index=2}
+<li> $y_i$ are item responses (assumed to be binary). </li>
+:::
+
+::: {.fragment fragment-index=3}
+<li> $\boldsymbol{Q}$ determines the relation between the $\alpha_k$ attributes and $y_i$ item responses. </li>
+:::
+
+::: {.fragment fragment-index=4}
+<li> $2^k$ latent profiles.</li>
+:::
+
+</ul>
+
+:::
+::::
+
+
+## Hierarchical DCMs
+
+
+:::: {.columns}
+::: {.column width='35%'}
+
+
+</br>
+</br>
+
+
+<ul style='font-size: 32px'>
+
+::: {.fragment fragment-index=1}
+<li> HDCMs allow for directional relations among latent attributes. Introduced by @Templin_Bradshaw_2014. </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=2}
+<li> $\boldsymbol{A}$ determines the relations among latent attributes. </li>
+:::
+
+</ul>
+
+
+:::
+::: {.column width='65%'}
+
+
+:::
+::::
+
+
+<div style="position: absolute; top:5%; left:40%;">
+![](AdditionalFiles/images/compiledGraphs/AmatrixHDCM.png)
+</div>
+
+
+## Strict and Soft Hierarchies
+
+:::: {.columns}
+
+::: {.column width='20%'}
+<center>
+![](AdditionalFiles/images/compiledGraphs/linHieararchy.png){width=50%}
+</center>
+:::
+
+
+::: {.column width='40%'}
+
+::: {.fragment fragment-index=1}
+
+<center>
+**Restricted DCM**
+</center>
+
+
+<center>
+
+```{typst}
+#set text(size: 26pt)   
+
+#table(
+  columns: 4,
+  inset: 15pt,
+  stroke: none,
+    
+ [$C$],  [$alpha_1$], [$alpha_2$], [$alpha_3$],
+  table.hline(stroke:0.5pt),
+  [1], [0], [0], [0],
+  [2], [1], [0], [0],
+  [3], [1], [1], [0],
+  [4], [1], [1], [1],
+  table.vline(x: 1, stroke: 1pt, start: 1)
+)
+```
+
+ <p style='font-size: 22px'> **Strict hierarchy**, only attribute profiles conforming to the hierarchy are permitted [@Templin_Bradshaw_2014] </p>
+
+</center>
+
+:::
+
+:::
+::: {.column width='40%'}
+
+::: {.fragment fragment-index=2}
+<center>
+**Bayesian Network**
+</center>
+
+
+<center>
+
+
+```{typst}
+#set text(size: 20pt)   
+
+#table(
+  columns: 4,
+  inset: 10pt,
+  stroke: none,
+    
+ [$C$],  [$alpha_1$], [$alpha_2$], [$alpha_3$],
+  table.hline(stroke:0.5pt),
+  [1], [0], [0], [0],
+  [2], [1], [0], [0],
+  [3], [1], [1], [0],
+  [4], [1], [1], [1],
+  [5], [0], [0], [1],
+  [6], [0], [1], [1],
+  [7], [0], [1], [0],
+  [8], [1], [0], [1],
+  table.vline(x: 1, stroke: 1pt, start: 1)
+)
+```
+
+<p style='font-size: 22px'> **Soft hierarchy**, all attribute profiles are permitted [@Hu_Templin_2020; @Martinez_Templin_2023]</p>
+
+</center>
+
+:::
+
+:::
+::::
+
+## Likelihood With Naive Marginalization
+
+
+:::: {.columns}
+::: {.column width='20%'}
+
+<center>
+![](AdditionalFiles/images/compiledGraphs/linHieararchyItems.png){width=80%}
+</center>
+
+:::
+::: {.column width='70%'}
+
+::: {.fragment fragment-index=1}
+<center>
+If for, for example, $\boldsymbol{y} = \{y_1 = 1,  y_2 = 0, y_3 = 1\}$, then 
+</center>
+:::
+
+
+::: {.fragment fragment-index=2}
+
+```{typst}
+//| format: svg
+//| classes: r-stretch
+#set text(size: 16pt)
+$
+P(bold(y)) = \
+\
+P(alpha_1 = bold(0)) P(alpha_2 = bold(0) | alpha_1 = 0) P(alpha_3 = bold(0) | alpha_2 = 0) P(y_1 = 1 | alpha_1 = 0) P(y_2 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(1)) P(alpha_2 = bold(0) | alpha_1 = 1) P(alpha_3 = bold(0) | alpha_2 = 0) P(y_1 = 1 | alpha_1 = 1) P(y_2 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(1)) P(alpha_2 = bold(1) | alpha_1 = 1) P(alpha_3 = bold(0) | alpha_2 = 1) P(y_1 = 1 | alpha_1 = 1) P(y_2 = 0 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(1)) P(alpha_2 = bold(1) | alpha_1 = 1) P(alpha_3 = bold(1) | alpha_2 = 1) P(y_1 = 1 | alpha_1 = 1) P(y_2 = 0 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 1) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(0)) P(alpha_2 = bold(0) | alpha_1 = 0) P(alpha_3 = bold(1) | alpha_2 = 0) P(y_1 = 1 | alpha_1 = 0) P(y_2 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 1) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(0)) P(alpha_2 = bold(1) | alpha_1 = 0) P(alpha_3 = bold(1) | alpha_2 = 1) P(y_1 = 1 | alpha_1 = 0) P(y_2 = 0 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 1) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(0)) P(alpha_2 = bold(1) | alpha_1 = 0) P(alpha_3 = bold(0) | alpha_2 = 1) P(y_1 = 1 | alpha_1 = 0) P(y_2 = 0 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) \
+P(alpha_1 = bold(1)) P(alpha_2 = bold(0) | alpha_1 = 1) P(alpha_3 = bold(1) | alpha_2 = 0) P(y_1 = 1 | alpha_1 = 1) P(y_2 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 1)
+$
+
+```
+
+:::
+
+
+::: {.fragment fragment-index=3}
+Where there are $2^k = 8$ terms to add. Quickly becomes computationally infeasible as $k$ increases. 
+:::
+
+:::
+::::
+
+
+## Likelihood With Variable Elimination
+
+
+:::: {.columns}
+::: {.column width='20%'}
+
+<center>
+![](AdditionalFiles/images/compiledGraphs/linHieararchyItems.png){width=80%}
+</center>
+
+:::
+::: {.column width='70%'}
+
+<center>
+Once again, if $\boldsymbol{y} = \{y_1 = 1,  y_2 = 0, y_3 = 1\}$, then
+</center>
+
+::: {.fragment fragment-index=1}
+```{typst}
+//| format: svg
+//| classes: r-stretch
+#set text(size: 16pt)
+$
+m_(alpha_3)(alpha_2 = 0) &= P(alpha_3 = 0 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) P(alpha_3 = 1 | alpha_2 = 0) P(y_3 = 1 | alpha_3 = 1)
+$
+
+$
+m_(alpha_3)(alpha_2 = 1) &= P(alpha_3 = 0 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 0) #text(fill: red, $bold(+)$) P(alpha_3 = 1 | alpha_2 = 1) P(y_3 = 1 | alpha_3 = 1)
+$
+```
+
+:::
+
+
+::: {.fragment fragment-index=2}
+```{typst}
+//| format: svg
+//| classes: r-stretch
+#set text(size: 16pt)
+
+$
+m_(alpha_2)(alpha_1 = 0) &= m_(alpha_3)(alpha_2 = 0)P(alpha_2 = 0 | alpha_1 = 0)P(y_2 = 0 |alpha_2 = 0) #text(fill: red, $bold(+)$) m_(alpha_3)(alpha_2 = 1)P(alpha_2 = 1 | alpha_1 = 0)P(y_2 = 0 |alpha_2 = 1)
+$
+
+$
+m_(alpha_2)(alpha_1 = 1) &= m_(alpha_3)(alpha_2 = 0)P(alpha_2 = 0 | alpha_1 = 1)P(y_2 = 0 |alpha_2 = 0) #text(fill: red, $bold(+)$) m_(alpha_3)(alpha_2 = 1)P(alpha_2 = 1 | alpha_1 = 1)P(y_2 = 0 |alpha_2 = 1)
+$
+```
+
+
+:::
+
+
+::: {.fragment fragment-index=3}
+
+```{typst}
+//| format: svg
+//| classes: r-stretch
+#set text(size: 16pt)
+
+$
+P(bold(y)) = m_(alpha_2)(alpha_1 = 0)P(alpha_1 = 0)P(y_1 = 1| alpha_1 = 0) #text(fill: red, $bold(+)$) m_(alpha_2)(alpha_1 = 1)P(alpha_1 = 1)P(y_1 = 1| alpha_1 = 1)
+$
+
+```
+
+:::
+
+::: {.fragment fragment-index=4}
+
+Here only $5$ additions are needed. Computationally scales $\approx 2k$ instead of $2^k$
+
+:::
+
+:::
+::::
+
+## Not All Elimination Orders are Good
+
+<center>
+![](AdditionalFiles/images/compiledGraphs/eliminationExample.png){width=80%}
+</center>
+
+
+## Junction Trees
+
+
+:::: {.columns}
+::: {.column width='80%'}
+
+<center>
+![](AdditionalFiles/images/compiledGraphs/juntionTreeExample.png){width=75%}
+</center>
+
+:::
+::: {.column width='20%'}
+
+</br>
+</br>
+
+<ul style='font-size: 32px'>
+
+
+::: {.fragment fragment-index=1}
+<li> No fill-in edges are created when eliminating variables. </li>
+:::
+
+
+::: {.fragment fragment-index=2}
+<li> Junction trees guarantee *D*-separation.</li>
+:::
+
+</ul>
+
+:::
+::::
+
+
+## Proposed Algorithm and Aims
+
+
+:::: {.columns}
+::: {.column width='80%'}
+
+<center>
+![](AdditionalFiles/images/compiledGraphs/margAlgo.png){width=80%}
+</center>
+
+:::
+::: {.column width='20%'}
+
+<center>
+**Aims**
+</center>
+
+<ul style='font-size: 24px'>
+
+
+::: {.fragment fragment-index=1}
+
+<li> Extending the current algorithm to `stan` [@Carpenter_etal_2017]. </li>
+
+:::
+
+::: {.fragment fragment-index=2}
+<li> Comparing computational efficiency naive marginalization in `stan` and conditional estimation in `JAGS` [@Plummer_2003]. </li>
+:::
+
+::: {.fragment fragment-index=3}
+<li> Showing empirical applications of HDCMs and insights that can be gained from them. </li>
+:::
+
+</ul>
+
+
+:::
+::::
+
+## Simulation
+
+
+:::: {.columns}
+::: {.column width='30%'}
+
+**Estimation**
+
+<ul style='font-size: 22px'>
+
+
+::: {.fragment fragment-index=1}
+<li> `stan` (junction tree algorithm, $1000$ warmups and draws) </li>
+
+<li> `stan` (naive marginalization, $1000$ warmups and draws) </li>
+
+<li> `JAGS` (preliminary simulation to determine warmups) </li>
+:::
+
+</ul>
+
+**Data Generation**
+
+<ul style='font-size: 22px'>
+
+::: {.fragment fragment-index=2}
+<li> sample size: $250$, $500$, $1000$ </li>
+:::
+
+::: {.fragment fragment-index=3}
+<li> Attributes:  $3$, $5$, $8$ </li>
+:::
+
+
+::: {.fragment fragment-index=4}
+<li> Indicators per attribute: $4$, $8$ </li>
+:::
+
+
+::: {.fragment fragment-index=5}
+<li> Indicator quality: low, mixed, high  </li>
+:::
+
+::: {.fragment fragment-index=6}
+<li> Hierarchy: weak, strong </li>
+:::
+
+</br>
+
+</ul>
+
+:::
+::: {.column width='40%'}
+
+<center>
+**Hierarchies**
+
+::: {.fragment fragment-index=3}
+![](AdditionalFiles/images/compiledGraphs/dataGenHierarchy.png)
+:::
+
+
+::: {.fragment fragment-index=7}
+<p style='font-size: 26px'>  **108** data-generating conditions</p>
+
+<p style='font-size: 26px'> **100** Replications each </p>
+:::
+
+</center>
+
+
+
+:::
+
+
+::: {.column width='30%'}
+
+<center>
+**Outcomes**
+</center>
+
+
+
+<ul style='font-size: 28px'>
+
+</br>
+
+::: {.fragment fragment-index=8}
+<li>  ESS divided by sampling time (seconds)  </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=9}
+<li>  Proportion of parameters with $\widehat{R} \leq 1.01$  </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=10}
+<li>  Bias and Root mean squared error (RMSEc)  </li>
+:::
+
+</ul>
+
+:::
+::::
+
+
+
+
+## Empirical Example
+
+
+:::: {.columns}
+::: {.column width='60%'}
+
+<ol style='font-size: 28px'>
+
+
+::: {.fragment fragment-index=1}
+<li> Suitable datasets will be identified based on parameter recovery observed in simulation. </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=2}
+<li> Multiple hierarchies will be fit to the same dataset. </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=3}
+<li> Approximation of Leave-one-out cross validation [@Vehtari_etal_2026] hierarchies will be fit to the same dataset. </li>
+:::
+
+</br>
+
+::: {.fragment fragment-index=4}
+<li> Posterior predictive checks and interpretation of results. </li>
+:::
+
+</ol>
+
+:::
+::: {.column width='40%'}
+
+::: {.fragment fragment-index=5}
+**5.** Compute and interpret causal quantities described in @Pearl_2009
+
+<center>
+![](AdditionalFiles/images/pearlCausality.png){width=60%}
+</center>
+:::
+
+
+
+:::
+::::
+
+
+
+
+
+
+
+
+
+
+
+
+
+## References 
+
+<div id="refs"> </div>
