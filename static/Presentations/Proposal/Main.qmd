@@ -508,7 +508,7 @@ Here only $5$ additions are needed. Computationally scales $\approx 2k$ instead 
 </br>
 
 ::: {.fragment fragment-index=10}
-<li>  Bias and Root mean squared error (RMSEc)  </li>
+<li>  Bias and Root mean squared error (RMSE)  </li>
 :::
 
 </ul>
