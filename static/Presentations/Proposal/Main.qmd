@@ -541,7 +541,7 @@ Here only $5$ additions are needed. Computationally scales $\approx 2k$ instead 
 </br>
 
 ::: {.fragment fragment-index=3}
-<li> Approximation of Leave-one-out cross validation [@Vehtari_etal_2026] hierarchies will be fit to the same dataset. </li>
+<li> Model comparison based on approximation of Leave-one-out cross validation [@Vehtari_etal_2026] to determine best fitting hierarchy. </li>
 :::
 
 </br>
