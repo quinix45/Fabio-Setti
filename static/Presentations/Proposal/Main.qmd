@@ -395,7 +395,7 @@ Here only $5$ additions are needed. Computationally scales $\approx 2k$ instead 
 :::
 
 ::: {.fragment fragment-index=2}
-<li> Comparing computational efficiency naive marginalization in `stan` and conditional estimation in `JAGS` [@Plummer_2003]. </li>
+<li> Comparing computational efficiency of proposed algorithm to naive marginalization in `stan` and conditional estimation in `JAGS` [@Plummer_2003]. </li>
 :::
 
 ::: {.fragment fragment-index=3}
