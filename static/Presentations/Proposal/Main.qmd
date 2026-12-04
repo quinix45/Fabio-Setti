@@ -359,7 +359,7 @@ Here only $5$ additions are needed. Computationally scales $\approx 2k$ instead 
 
 
 ::: {.fragment fragment-index=2}
-<li> Junction trees guarantee *D*-separation.</li>
+<li> Junction trees guarantee ***D*-separation**.</li>
 :::
 
 </ul>
