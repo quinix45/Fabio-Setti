@@ -140,7 +140,7 @@ enableEmoji = true
   [[menu.header]]
     name = "CV"
     title = "View My CV"
-    url = "https://raw.githack.com/quinix45/CV/main/Fabio-Setti-CV.html"
+    url = "/CV/cv.pdf"
     weight = 6
     
   # Configure footer  

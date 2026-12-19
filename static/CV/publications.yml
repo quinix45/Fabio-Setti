@@ -1,0 +1,65 @@
+SettiEtal2026:
+  type: article
+  title: "Measuring Forecasting Proficiency: A Psychometric Perspective"
+  author:
+  - Setti, Fabio
+  - Feuerstahler, Leah Marie
+  - Zhu, Sophie Ma
+  - Petrov, Nikolay
+  - Nikolay, Ezra
+  - Himmelstein, Mark
+  date: 2026
+  page-range: preprint
+  serial-number:  
+    doi: 10.31234/osf.io/m8kce_v1
+  parent:
+    type: journal
+    title: under review at Journal of Mathematical Psychology 
+
+
+FeuerstahlerEtal2026:
+  type: article
+  title: "Defining asymmetry in item response theory"
+  author:
+  - Feuerstahler, Leah Marie
+  - Verkuilen, Jay
+  - Setti, Fabio
+  - Johnson, Peter
+  date: 2026
+  serial-number:  
+    doi: 10.1111/bmsp.70050
+  parent:
+    type: journal
+    title: British Journal of Mathematical and Statistical Psychology
+
+
+SettiFeuerstahler2025:
+  type: article
+  title: "Bayesian model averaging of (a)symmetric item response models in small samples"
+  author:
+  - Setti, Fabio
+  - Feuerstahler, Leah Marie
+  date: 2025
+  serial-number:  
+    doi: 10.1111/bmsp.70024
+  parent:
+    type: journal
+    title: British Journal of Mathematical and Statistical Psychology
+
+SettiKahn2024:
+  type: article
+  title: "Evaluating how facets of openness to experience predict music preference"
+  author:
+  - Setti, Fabio
+  - Kahn, Jeffrey H
+  date: 2024
+  page-range: 143-158
+  serial-number:  
+    doi: 10.1177/10298649231174751
+  parent:
+    type: journal
+    title: Musicae Scientiae
+    volume: 28
+    issue: 1
+
+
