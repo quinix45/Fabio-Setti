@@ -30,7 +30,7 @@
     // scholar: "",
     //orcid: "0000-0001-8516-6939",
   ),
-  profile-picture: image("profile.jpg"),
+  profile-picture: image("headPicture.jpg"),
   accent-color: rgb("#4682b4"),
   // font-color: rgb("#333333"),
   header-color: rgb("#35414d"),

@@ -1,14 +1,14 @@
 ---
 title: "Fabio Setti"
 
-subtitle: "Ph.D. student in Psychometrics and Quantitative Psychology (PQP) at Fordham University"
+subtitle: "PhD student in Psychometrics and Quantitative Psychology (PQP) at Fordham University"
 
-description: "I am currently pursuing a Ph.D. degree in Psychometrics and Quantitative Psychology at Fordham University, NY. In my research I focus on psychometric modeling that involves latent variables as well as the use of Bayesian statistics and Bayesian estimation methods. I also love teaching statistics, and I try to do so in a fun, accessible, and interactive way!" 
+description: "I am currently pursuing a PhD degree in Psychometrics and Quantitative Psychology at Fordham University, NY. In my research I focus on psychometric modeling that involves latent variables as well as the use of Bayesian statistics and Bayesian estimation methods. I also love teaching statistics, and I try to do so in a fun, accessible, and interactive way!" 
 
 
 
 images:
-  - img/Fabio-picture-full-2.jpg
+  - img/fullPicture.jpg
 image_right: true
 text_align_left: true
 show_social_links: true # specify social accounts in site config
