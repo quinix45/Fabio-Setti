@@ -62,7 +62,7 @@
   - Latent Variables
   - Bayesian Statistics
   - Psychometrics
-  - Computational Methods
+  - Computational #h(1cm) Methods
 
 
   = Contact
@@ -189,6 +189,7 @@
   )[
     - Providing statistical consulting for graduate students of the Psychology department
     - Organizing events to foster adoption and knowledge about quantitative research methods
+    - Designed Website and online materials for department members to interface with FCAP's services
   ]
 
   #entry(
@@ -250,6 +251,37 @@
     location: "New York, NY, USA",
   )[
     - Taught undergraduate students basic statistical analyses in `SPSS`.
+  ]
+
+  = Workshops
+
+  #entry(
+    title: "High Performance Computing (HPC) Cluster Workshop",
+    date: "2025",
+    institution: "Fordham University",
+    location: "New York, NY, USA",
+  )[
+    - The workshop introduced #link("https://www.fordham.edu/academics/research/office-of-research/initiatives-and-infrastructure/internal-funding-opportunities/high-performance-computing/")[Fordham’s High Performance Computing (HPC) Cluster]  as a computational resource to assist with research projects. The workshop included steps to access the HPC as well as a practical demonstration on how to use the HPC to run code scripts. Both students and professors from the Psychology, Biology, and Economics departments at Fordham University attended.
+  ]
+
+  #entry(
+    title: "Undergraduate R Workshop (Part 1)",
+    date: "2024",
+    institution: "Fordham University",
+    location: "New York, NY, USA",
+  )[
+    - A workshop for undergraduate Psychology students at Fordham University aimed at introducing the R programming language and some of its uses for psychological research.
+    - #fa-icon("link", fill: rgb("#4682b4")) #link(
+        "https://raw.githack.com/quinix45/Undergraduate-R-Workshop/main/Presetnation%20files/Undergraduate%20R%20workshop.html#/title-slide",
+      )[Slides]
+  ]
+  #entry(
+    title: "Intro to R Workshop",
+    date: "2023",
+    institution: "Fordham University",
+    location: "New York, NY, USA",
+  )[
+    - The workshop introduced the basics of the R programming language, data cleaning, data visualization, and fundamental statistical analyses to graduate students at Fordham University.
   ]
 
 ]
