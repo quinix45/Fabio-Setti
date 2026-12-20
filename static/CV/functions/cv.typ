@@ -259,6 +259,13 @@
 ///
 /// -> content
 #let cv-with-side(
+  /// Stretch the sidebar and its divider to the bottom of the last page.
+  /// Set to `false` to end them where the content ends.
+  /// -> boolean
+  fill-page: true,
+  /// Sidebar position: `"left"` (default) or `"right"`.
+  /// -> string
+  side: "left",
   /// Content for the sidebar
   /// -> content
   side-content,
@@ -271,9 +278,57 @@
   let side-width = dim.side-width
   let margin-x = dim.page-margin-x
   let profile-picture = __st-profile-picture.final()
+  let side-on-right = side == "right"
+
+  let side-panel = {
+    set text(size: SIDE_CONTENT_FONT_SIZE_SCALE * 1em)
+
+    show heading.where(depth: 1): it => block(width: 100%, above: 2em)[
+      #set text(
+        font: theme.fonts.heading,
+        fill: theme.accent-color,
+        weight: "regular",
+        size: 0.95em,
+      )
+
+      #grid(
+        columns: (0pt, 1fr),
+        align: horizon,
+        box(
+          fill: theme.accent-color,
+          width: -0.29em / SIDE_CONTENT_FONT_SIZE_SCALE,
+          height: 0.86em / SIDE_CONTENT_FONT_SIZE_SCALE,
+          outset: (left: 0.43em / SIDE_CONTENT_FONT_SIZE_SCALE),
+        ),
+        it.body,
+      )
+    ]
+
+    if profile-picture != none {
+      block(
+        clip: true,
+        stroke: theme.accent-color + __stroke_length(1),
+        radius: side-width / 1.8,
+        width: 110%,
+        profile-picture,
+      )
+    }
+
+    side-content
+    if fill-page { v(1fr) }
+  }
+
+  let body-panel = {
+    body
+    if fill-page { v(1fr) }
+  }
 
   grid(
-    columns: (side-width + (margin-x / 2), auto),
+    columns: if side-on-right {
+      (auto, side-width + (margin-x / 2))
+    } else {
+      (side-width + (margin-x / 2), auto)
+    },
     align: (left, left),
     inset: (col, _) => {
       if col == 0 {
@@ -282,48 +337,13 @@
         (left: (margin-x / 2), y: 1mm)
       }
     },
-    {
-      set text(size: SIDE_CONTENT_FONT_SIZE_SCALE * 1em)
-
-      show heading.where(depth: 1): it => block(width: 100%, above: 2em)[
-        #set text(
-          font: theme.fonts.heading,
-          fill: theme.accent-color,
-          weight: "regular",
-          size: 0.95em,
-        )
-
-        #grid(
-          columns: (0pt, 1fr),
-          align: horizon,
-          box(
-            fill: theme.accent-color,
-            width: -0.29em / SIDE_CONTENT_FONT_SIZE_SCALE,
-            height: 0.86em / SIDE_CONTENT_FONT_SIZE_SCALE,
-            outset: (left: 0.43em / SIDE_CONTENT_FONT_SIZE_SCALE),
-          ),
-          it.body,
-        )
-      ]
-
-      if profile-picture != none {
-        block(
-          clip: true,
-          stroke: theme.accent-color + __stroke_length(1),
-          radius: side-width / 2,
-          width: 100%,
-          profile-picture,
-        )
+    ..(
+      if side-on-right {
+        (body-panel, grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)), side-panel)
+      } else {
+        (side-panel, grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)), body-panel)
       }
-
-      side-content
-      v(1fr)
-    },
-    grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)),
-    {
-      body
-      v(1fr)
-    },
+    ),
   )
 }
 
@@ -333,6 +353,13 @@
 ///
 /// -> content
 #let cv-thin-side(
+  /// Stretch the sidebar and its divider to the bottom of the last page.
+  /// Set to `false` to end them where the content ends.
+  /// -> boolean
+  fill-page: true,
+  /// Sidebar position: `"left"` (default) or `"right"`.
+  /// -> string
+  side: "left",
   /// Content for the thin sidebar (use thin-label / thin-metric helpers)
   /// -> content
   side-content,
@@ -342,21 +369,38 @@
 ) = context {
   let theme = __st-theme.final()
   let margin-x = __st-layout-sizes.final().page-margin-x
+  let side-on-right = side == "right"
+
+  let side-panel = {
+    side-content
+    if fill-page { v(1fr) }
+  }
+
+  let body-panel = {
+    body
+    if fill-page { v(1fr) }
+  }
 
   grid(
-    columns: (THIN_SIDE_WIDTH, auto),
-    align: (top + center, top + left),
-    inset: (col, _) => if col == 0 { (x: 0pt, y: 4mm) } else {
-      (left: margin-x / 2, y: 1mm)
+    columns: if side-on-right {
+      (auto, THIN_SIDE_WIDTH)
+    } else {
+      (THIN_SIDE_WIDTH, auto)
     },
-    {
-      side-content
-      v(1fr)
+    align: if side-on-right { (top + left, top + center) } else { (top + center, top + left) },
+    inset: (col, _) => {
+      if side-on-right {
+        if col == 0 { (right: margin-x / 2, y: 1mm) } else { (x: 0pt, y: 4mm) }
+      } else {
+        if col == 0 { (x: 0pt, y: 4mm) } else { (left: margin-x / 2, y: 1mm) }
+      }
     },
-    grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)),
-    {
-      body
-      v(1fr)
-    },
+    ..(
+      if side-on-right {
+        (body-panel, grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)), side-panel)
+      } else {
+        (side-panel, grid.vline(stroke: theme.accent-color.lighten(40%) + __stroke_length(0.5)), body-panel)
+      }
+    ),
   )
 }

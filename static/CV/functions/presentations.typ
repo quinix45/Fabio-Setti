@@ -231,10 +231,32 @@
   /// Whether to display years in reverse order.
   /// -> bool
   reverse-order: true,
+  /// Only include presentations with these YAML keys. `auto` means all keys.
+  /// -> array | auto
+  keys: auto,
+  /// Exclude presentations with these YAML keys.
+  /// -> array
+  exclude-keys: (),
+  /// Only include presentations from these years (strings or ints).
+  /// -> array | auto
+  years: auto,
+  /// Exclude presentations from these years (strings or ints).
+  /// -> array
+  exclude-years: (),
+  /// Skip this many presentations after filtering (in display order).
+  /// -> int
+  offset: 0,
+  /// Maximum number of presentations to display after filtering/offset. `none` means no limit.
+  /// -> int | none
+  limit: none,
 ) = (
   context {
     let theme = __st-theme.final()
     let presentations-by-year = (:)
+    let selected-keys = if keys == auto { auto } else { keys.map(k => str(k)) }
+    let excluded-keys = exclude-keys.map(k => str(k))
+    let selected-years = if years == auto { auto } else { years.map(y => str(y)) }
+    let excluded-years = exclude-years.map(y => str(y))
 
     set block(above: 1.2em, width: 100%)
 
@@ -246,6 +268,19 @@
 
       // Ignore presentations without dates
       if year == "" {
+        continue
+      }
+
+      if selected-keys != auto and not selected-keys.contains(str(key)) {
+        continue
+      }
+      if excluded-keys.contains(str(key)) {
+        continue
+      }
+      if selected-years != auto and not selected-years.contains(year) {
+        continue
+      }
+      if excluded-years.contains(year) {
         continue
       }
 
@@ -262,7 +297,34 @@
       all-years = all-years.rev()
     }
 
+    // Apply offset/limit over entries in display order while preserving year grouping.
+    let start = offset
+    let remaining = limit
+    let seen = 0
+
     for year in all-years {
+      let year-pubs = presentations-by-year.at(year)
+      let filtered-year-pubs = ()
+
+      for pub in year-pubs {
+        if seen < start {
+          seen += 1
+          continue
+        }
+        if remaining != none and remaining <= 0 {
+          break
+        }
+        filtered-year-pubs.push(pub)
+        seen += 1
+        if remaining != none {
+          remaining -= 1
+        }
+      }
+
+      if filtered-year-pubs.len() == 0 {
+        continue
+      }
+
       grid(
         columns: (ENTRY_LEFT_COLUMN_WIDTH, auto),
         align: (right, left),
@@ -270,11 +332,12 @@
 
         text(
           size: ENTRY_DATE_FONT_SIZE_SCALE * 1em,
+          fill: theme.font-color.lighten(50%),
           year,
         ),
 
         __format-presentations-year(
-          presentations-by-year.at(year),
+          filtered-year-pubs,
           highlight-authors,
           max-authors,
         ),

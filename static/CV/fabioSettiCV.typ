@@ -35,18 +35,26 @@
   // font-color: rgb("#333333"),
   header-color: rgb("#35414d"),
   // date: auto,
-  // heading-font: "Fira Sans",
+  heading-font: "Fira Sans",
   // body-font: ("Noto Sans", "Roboto"),
   body-font-size: 11pt,
   // paper-size: "us-letter",
-  // layout-overrides: (side-width: 4cm, header-padding: auto, header-body-gap: 3mm, page-margin-x: 12mm, page-margin-y: 15mm),
+  layout-overrides: (
+    side-width: 3.5cm,
+    header-padding: auto,
+    header-body-gap: 5mm,
+    page-margin-x: 10mm,
+    page-margin-y: 15mm,
+  ),
   // gdpr: false,
   // footer: auto,
 )
 
+// presentations
+#let entries = yaml("presentations.yml")
 
 // Pages 1–2: full sidebar with profile, contact, skills, and main CV content
-#cv-with-side[
+#cv-with-side(fill-page: false, side: "right")[
   = About me
   PhD candidate in Psychometrics and Quantitative Psychology at Fordham University
 
@@ -113,12 +121,13 @@
   = Presentations
 
   #presentations(
-    yaml("presentations.yml"),
+    entries,
     highlight-authors: (
       "Setti, Fabio",
     ),
     max-authors: 10,
   )
+
 
 
   = Awards
