@@ -37,7 +37,7 @@
   // date: auto,
   heading-font: "Fira Sans",
   // body-font: ("Noto Sans", "Roboto"),
-  body-font-size: 11pt,
+  body-font-size: 12pt,
   // paper-size: "us-letter",
   layout-overrides: (
     side-width: 3.5cm,
