@@ -1,0 +1,86 @@
+NCME2027:
+  type: misc
+  title: "Efficient Bayesian Estimation of Hierarchical Diagnostic Classification Models With Junction Tree Algorithms"
+  author:
+    - Setti, Fabio
+    - Martinez, Alfonso Jose
+    - Feuerstahler, Leah Marie
+  date:  2027-04-14/2026-04-17, upcoming 
+  genre: Paper presentation
+  parent:
+    type: conference
+    title: "Annual Meeting of the National Council on Measurement in Education"
+    location: "Toronto, Canada"
+
+
+NCME2026:
+  type: misc
+  title: "Identifying Salient Attribute and Item-level Covariates in Bayesian DCMs with Attribute Hierarchies"
+  author:
+    - Martinez, Alfonso Jose
+    - Setti, Fabio
+    - Liu, Zhixing
+    - Chen, Zixi
+  date: 2026-04-8/2026-04-11
+  genre: Paper presentation
+  parent:
+    type: conference
+    title: "Annual Meeting of the National Council on Measurement in Education"
+    location: "Los Angeles, CA, USA"
+
+
+IMPS2025:
+  type: misc
+  title: "Measuring Forecasting Proficiency: A Psychometric Perspective"
+  author:
+    - Setti, Fabio
+    - Feuerstahler, Leah Marie
+    - Zhu, Sophie Ma
+    - Petrov, Nikolay
+    - Nikolay, Ezra
+    - Himmelstein, Mark
+  date: 2025-07-15/2024-07-18
+  genre: Paper presentation
+  parent:
+    type: conference
+    title: "International Meeting of the Psychometric Society"
+    location: "Minneapolis, MN, USA"
+  url: "https://raw.githack.com/quinix45/Conferences_2025/main/IMPS/IMPS%20presentation.html#/title-slide"
+
+
+
+LaEuMiDI2024:
+  type: misc
+  title: "Development of the International Student Distress Scale: Preliminary Results from a Sample of International Students in an Anglophone University in Quebec"
+  author:
+    - Bayeh, Rebeca
+    - Setti, Fabio
+    - Rasmussen, Andrew
+    - Sunohara, Monoka A.
+  date: 2024-09-26/2024-09-28
+  genre: Paper presentation
+  parent: 
+    type: conference
+    title: "3rd International Forum of the Latino-European Social Psychological Research Network focused on Migration, Displacement and Inclusion (LaEuMiDI 2024)"
+    location: "online"
+
+
+IMPS2024:
+  type: misc
+  title: "Bayesian model averaging of (a)symmetric IRT models in small samples"
+  author:
+    - Setti, Fabio
+    - Feuerstahler, Leah Marie
+  date: 2024-07-16/2024-07-19
+  genre: Symposium presentation
+  chair:
+    - Verkuilen, J.
+  discussant:
+    - Falk, C.
+  symposium-title: "Asymmetric Item Response Models"
+  parent:
+    type: conference
+    title: "IMPS: Annual Conference of the Psychometric Society"
+    location: "Prague, Czechia"
+  url: "https://raw.githack.com/quinix45/IMPS_2024/main/IMPS_presentation.html#/title-slide"
+

@@ -50,8 +50,6 @@
   // footer: auto,
 )
 
-// presentations
-#let entries = yaml("presentations.yml")
 
 // Pages 1–2: full sidebar with profile, contact, skills, and main CV content
 #cv-with-side(fill-page: false, side: "right")[
@@ -110,7 +108,7 @@
 
 
   #publications(
-    yaml("publications.yml"),
+    yaml("yml/publications.yml"),
     highlight-authors: (
       "Setti, Fabio",
     ),
@@ -121,7 +119,7 @@
   = Presentations
 
   #presentations(
-    entries,
+    yaml("yml/presentations.yml"),
     highlight-authors: (
       "Setti, Fabio",
     ),
