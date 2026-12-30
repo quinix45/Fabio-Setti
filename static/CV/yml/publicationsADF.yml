@@ -14,7 +14,7 @@ SettiEtal2026:
     doi: 10.31234/osf.io/m8kce_v1
   parent:
     type: journal
-    title: under review at Journal of Mathematical Psychology 
+    title: Under review at Journal of Mathematical Psychology 
 
 FeuerstahlerEtal2026:
   type: article
@@ -44,7 +44,7 @@ DeSonetal:
     date: 2026
     parent:
       type: journal
-      title: under review at Psychology of Sexual Orientation and Gender Diversity
+      title: Under review at Psychology of Sexual Orientation and Gender Diversity
 
 
 

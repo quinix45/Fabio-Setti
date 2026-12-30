@@ -136,7 +136,7 @@
     institution: "Fordham University",
     location: "",
   )[
-    - Academic year-long research fellowship awarded by Anne Anastasi chair of the Psychometrics and Quantitative Psychology program at Fordham University.
+    - Academic year-long research fellowship awarded by the Anne Anastasi Chair of the Psychometrics and Quantitative Psychology program at Fordham University.
   ]
 
 
@@ -148,7 +148,7 @@
     institution: "Fordham University",
     location: "New York, NY, USA",
   )[
-    - Worked on developing analyses pipeline for the Item Responses Warehouse (#link("https://itemresponsewarehouse.org")[itemresponsewarehouse.org]), a repository of publicly available data. The developed pipeline automates the analysis of around 3,000 datasets. The project is currently ongoing.
+    - Worked on developing an analysis pipeline for the Item Response Warehouse (#link("https://itemresponsewarehouse.org")[itemresponsewarehouse.org]), a repository of publicly available data. The developed pipeline automates the analysis of around 3,000 datasets. The project is currently ongoing.
 
     *Supervisor:* #fa-icon("link", fill: rgb("#4682b4")) #link("https://www.fordham.edu/academics/departments/psychology/faculty-and-staff/leah-feuerstahler/")[Dr. Leah Feuerstahler]
   ]
@@ -172,7 +172,7 @@
     institution: "Northwestern University",
     location: "Evanston, IL, USA",
   )[
-    - Worked on validating SCENTinel, a quick, self-administered, test to screen for abnormal olfaction.
+    - Worked on validating SCENTinel, a quick, self-administered test to screen for abnormal olfaction.
     *Supervisor:* #fa-icon("link", fill: rgb("#4682b4")) #link("https://www.mss.northwestern.edu/faculty/profile.html?xid=48217")[Dr. Emily H. Ho]
   ]
 
@@ -187,7 +187,7 @@
   )[
     - Providing statistical consulting for graduate students of the Psychology department
     - Organizing events to foster adoption and knowledge about quantitative research methods
-    - Designed Website and online materials for department members to interface with FCAP's services
+    - Designed website and online materials for department members to interface with FCAP's services
   ]
 
   #entry(
@@ -198,8 +198,7 @@
   )[
     - Reviewing articles submitted for publication
     - Checking that submitted articles conform to APA guidelines
-    - Uploading publication-ready articles to the WordPress ISTE website and making sure
-    that formatting follows APA guidelines
+    - Uploading publication-ready articles to the WordPress ISTE website and making sure that formatting follows APA guidelines
   ]
 
 
@@ -211,7 +210,7 @@
     institution: "Fordham University",
     location: "New York, NY, USA",
   )[
-    - Developed materials and taught graduate regression analyses topics in the `R` programming language.
+    - Developed materials and taught graduate regression analysis topics in the `R` programming language.
     - #fa-icon("link", fill: rgb("#4682b4")) #link(
         "https://fabio-setti.netlify.app/courses/psyc7804/",
       )[Course Materials]
@@ -244,7 +243,7 @@
 
   #entry(
     title: "Lab Instructor for PSYC 2000 (Intro to Statistics)",
-    date: "2021 - 2022",
+    date: "2022 - 2023",
     institution: "Fordham University",
     location: "New York, NY, USA",
   )[
